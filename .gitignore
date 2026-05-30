@@ -1,0 +1,12 @@
+# 生成的镜像内容，不纳入版本控制
+mirror/
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# macOS
+.DS_Store
