@@ -4,20 +4,32 @@
 
 ## 快速开始
 
-### 1. 克隆仓库
+### Docker 一键部署（推荐）
+
+直接从 Docker Hub 拉取并运行：
 
 ```bash
-git clone <your-repo-url>
-cd <repo-name>
+docker run -d -p 8080:80 --restart unless-stopped steammilk/clocktower-wiki-mirror:latest
 ```
 
-### 2. 安装依赖
+访问 [http://localhost:8080](http://localhost:8080)
+
+### 从源码构建
+
+#### 1. 克隆仓库
+
+```bash
+git clone https://github.com/personaltrip/clockwiki.git
+cd clockwiki
+```
+
+#### 2. 安装依赖
 
 ```bash
 pip3 install requests beautifulsoup4
 ```
 
-### 3. 爬取内容
+#### 3. 爬取内容
 
 首次运行，完整爬取所有页面（约 25 分钟）：
 
@@ -25,13 +37,20 @@ pip3 install requests beautifulsoup4
 python3 wiki_mirror.py
 ```
 
-### 4. 启动服务
+#### 4. 本地构建镜像
+
+```bash
+docker build -t clocktower-wiki-mirror:latest .
+docker run -d -p 8080:80 --restart unless-stopped clocktower-wiki-mirror:latest
+```
+
+访问 [http://localhost:8080](http://localhost:8080)
+
+### Docker Compose
 
 ```bash
 docker compose up -d
 ```
-
-访问 [http://localhost:8080](http://localhost:8080)
 
 ---
 
@@ -59,7 +78,8 @@ python3 update_mirror.py --force
 ├── wiki_mirror.py      # 首次全量爬取
 ├── update_mirror.py    # 增量更新
 ├── postprocess.py      # 重新应用 patch（处理逻辑变更时用）
-├── docker-compose.yml  # Docker 部署配置
+├── Dockerfile          # Docker 镜像构建
+├── docker-compose.yml  # Docker Compose 部署配置
 ├── nginx.conf          # Nginx 静态服务配置
 └── mirror/             # 生成的静态文件（不纳入版本控制）
     ├── index.html      # 重定向到首页
